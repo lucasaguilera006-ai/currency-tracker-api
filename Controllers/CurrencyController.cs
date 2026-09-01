@@ -1,11 +1,13 @@
 using CurrencyTrackerAPI.Services;
 using CurrencyTrackerAPI.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CurrencyTrackerAPI.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class CurrencyController : ControllerBase
     {
         private readonly IExchangeRateService _exchangeRateService;

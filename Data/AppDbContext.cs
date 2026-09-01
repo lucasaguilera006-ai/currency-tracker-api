@@ -10,6 +10,7 @@ namespace CurrencyTrackerAPI.Data
         }
 
         public DbSet<CurrencyLog> CurrencyLogs { get; set; }
+        public DbSet<Usuario> Usuarios { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
