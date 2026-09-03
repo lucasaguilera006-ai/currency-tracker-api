@@ -6,11 +6,21 @@ API REST desarrollada en C# / ASP.NET Core para consultar y llevar un historial 
 Cotización actual: consulta el tipo de cambio entre dos monedas (por ejemplo, USD → ARS) contra un proveedor externo de cotizaciones.
 Historial de consultas: cada consulta realizada se guarda automáticamente en base de datos, permitiendo recuperar el historial de cotizaciones consultadas junto con la fecha y hora exacta.
 Documentación interactiva con Swagger, para probar los endpoints directamente desde el navegador.
+Autenticación JWT: endpoints protegidos, requieren registro/login y token válido para acceder a las consultas.
 🛠️ Tecnologías
 ASP.NET Core (C#)
 Entity Framework Core (migraciones y persistencia)
 Swagger / OpenAPI
 Base de datos relacional (SQL Server)
+JWT
+🔐 Autenticación
+POST /api/Auth/register
+Registra un nuevo usuario.
+POST /api/Auth/login
+Valida las credenciales y devuelve un token JWT.
+Ejemplo de respuesta:
+{ "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." }
+Los endpoints de /api/Currency/* requieren este token (header Authorization: Bearer {token}) para funcionar.
 📌 Endpoints principales
 GET /api/Currency/latest
 
@@ -54,13 +64,14 @@ json
 ]
 📷 Capturas
 
+Panorama general (Swagger + Authorize):
+![Swagger](Screenshot-CurrencyTrackerAPI-Swagger.png)
+
 Endpoint /latest en funcionamiento:
+![GET latest](Screenshot-CurrencyTrackerAPI-GET.png)
 
-![Swagger - endpoint latest](screenshots-latest.png)
-
-Endpoint /history en funcionamiento:
-
-![Swagger - endpoint history](screenshot-history.png)
+Autenticación (401 sin token):
+![401 Unauthorized](Screenshot-CurrencyTrackerAPI-401.png)
 
 ▶️ Cómo correrlo localmente
 Cloná el repositorio:
