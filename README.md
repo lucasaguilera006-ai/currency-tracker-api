@@ -2,6 +2,9 @@
 
 API REST desarrollada en C# / ASP.NET Core para consultar y llevar un historial de cotizaciones de divisas en tiempo real.
 
+🔗 Ver más proyectos en mi portfolio: [Contra](https://contra.com/lucas_aguilera_6fn7g69r)
+
+
 ## 🚀 Funcionalidades
 - **Cotización actual**: consulta el tipo de cambio entre dos monedas (por ejemplo, USD → ARS) contra un proveedor externo de cotizaciones.
 - **Historial de consultas**: cada consulta realizada se guarda automáticamente en base de datos, permitiendo recuperar el historial de cotizaciones consultadas junto con la fecha y hora exacta.
