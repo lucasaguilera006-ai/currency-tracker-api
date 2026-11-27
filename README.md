@@ -78,10 +78,17 @@ Example response:
 
 ## 📷 Screenshots
 
-- Overview (Swagger + Authorize): [Swagger](https://github.com/lucasaguilera006-ai/currency-tracker-api/blob/main/Screenshot-CurrencyTrackerAPI-Swagger.png)
-- `/latest` endpoint in action: [GET latest](https://github.com/lucasaguilera006-ai/currency-tracker-api/blob/main/Screenshot-CurrencyTrackerAPI-GET.png)
-- Authentication (401 without token): [401 Unauthorized](https://github.com/lucasaguilera006-ai/currency-tracker-api/blob/main/Screenshot-CurrencyTrackerAPI-401.png)
+**Overview (Swagger + Authorize)**
 
+![Swagger](Screenshot-CurrencyTrackerAPI-Swagger.png)
+
+**`/latest` endpoint in action**
+
+![GET latest](Screenshot-CurrencyTrackerAPI-GET.png)
+
+**Authentication (401 without token)**
+
+![401 Unauthorized](Screenshot-CurrencyTrackerAPI-401.png)
 ## ▶️ Running Locally
 
 1. Clone the repository:
