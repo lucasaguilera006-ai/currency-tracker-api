@@ -1,102 +1,111 @@
 # CurrencyTrackerAPI
 
-API REST desarrollada en C# / ASP.NET Core para consultar y llevar un historial de cotizaciones de divisas en tiempo real.
+REST API built with C# / ASP.NET Core to fetch real-time currency exchange rates and keep a history of past queries.
 
-🔗 Ver más proyectos en mi portfolio: [Contra](https://contra.com/lucas_aguilera_6fn7g69r)
+🔗 See more projects in my portfolio: [Contra](https://contra.com/lucas_aguilera_6fn7g69r)
 
+## 🚀 Features
 
-## 🚀 Funcionalidades
-- **Cotización actual**: consulta el tipo de cambio entre dos monedas (por ejemplo, USD → ARS) contra un proveedor externo de cotizaciones.
-- **Historial de consultas**: cada consulta realizada se guarda automáticamente en base de datos, permitiendo recuperar el historial de cotizaciones consultadas junto con la fecha y hora exacta.
-- **Documentación interactiva con Swagger**, para probar los endpoints directamente desde el navegador.
-- **Autenticación JWT**: endpoints protegidos, requieren registro/login y token válido para acceder a las consultas.
-## 🛠️ Tecnologías
+- **Current exchange rate:** gets the exchange rate between two currencies (e.g. USD → ARS) from an external rates provider.
+- **Query history:** every query is automatically saved to the database, so you can retrieve the history of consulted rates along with the exact date and time.
+- **Interactive documentation** with Swagger, to test the endpoints directly from the browser.
+- **JWT authentication:** protected endpoints that require registration/login and a valid token.
+
+## 🛠️ Tech Stack
+
 - ASP.NET Core (C#)
-- Entity Framework Core (migraciones y persistencia)
+- Entity Framework Core (migrations and persistence)
 - Swagger / OpenAPI
-- Base de datos relacional (SQL Server)
-- JWT (JSON Web Tokens) para autenticación
-## 🔐 Autenticación
-**POST /api/Auth/register**
-Registra un nuevo usuario.
-**POST /api/Auth/login**
-Valida las credenciales y devuelve un token JWT.
-Ejemplo de respuesta:
-​```json
+- Relational database (SQL Server)
+- JWT (JSON Web Tokens) for authentication
+
+## 🔐 Authentication
+
+- `POST /api/Auth/register`: registers a new user.
+- `POST /api/Auth/login`: validates credentials and returns a JWT.
+
+Example response:
+
+```json
 { "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." }
-​```
->Los endpoints de /api/Currency/* requieren este token (header Authorization: Bearer {token}) para funcionar.
-## 📌 Endpoints principales
-### GET /api/Currency/latest
+```
 
-Devuelve la cotización actual entre dos monedas.
+The `/api/Currency/*` endpoints require this token (header `Authorization: Bearer {token}`).
 
-**Parámetros (query):**
+## 📌 Main Endpoints
 
-| Nombre	| Tipo |	Descripción |
-|---------|------|--------------|
-| base_Currency |	string |	Moneda base (ej: USD) |
-| target |	string |	Moneda destino (ej: ARS) |
+### `GET /api/Currency/latest`
 
-Ejemplo de respuesta:
+Returns the current exchange rate between two currencies.
 
-​```json
-{
-  "baseCurrency": "USD",
-  "targetCurrency": "ARS",
-  "exchangeRate": 1497.2898}
-​```
+Query parameters:
 
-### GET /api/Currency/history
+| Name | Type | Description |
+|------|------|-------------|
+| `base_Currency` | string | Base currency (e.g. USD) |
+| `target` | string | Target currency (e.g. ARS) |
 
-Devuelve el historial de cotizaciones consultadas para un par de monedas.
+Example response:
 
-**Parámetros (query):**
+```json
+{ "baseCurrency": "USD", "targetCurrency": "ARS", "exchangeRate": 1497.2898 }
+```
 
-| Nombre |	Tipo |	Descripción |
-|--------|-------|--------------|
-| base_Currency |	string |	Moneda base (ej: USD) |
-| target |	string |	Moneda destino (ej: ARS) |
+### `GET /api/Currency/history`
 
-Ejemplo de respuesta:
+Returns the history of consulted rates for a currency pair.
 
-​```json
+Query parameters:
+
+| Name | Type | Description |
+|------|------|-------------|
+| `base_Currency` | string | Base currency (e.g. USD) |
+| `target` | string | Target currency (e.g. ARS) |
+
+Example response:
+
+```json
 [
   {
     "id": 1,
     "baseCurrency": "USD",
     "targetCurrency": "ARS",
     "exchangeRate": 1497.2898,
-    "consultedAt": "2026-08-21T14:53:29.8224358"}]
-​```
-## 📷 Capturas
+    "consultedAt": "2026-08-21T14:53:29.8224358"
+  }
+]
+```
 
-**Panorama general (Swagger + Authorize):**
-![Swagger](Screenshot-CurrencyTrackerAPI-Swagger.png)
+## 📷 Screenshots
 
-**Endpoint /latest en funcionamiento:**
-![GET latest](Screenshot-CurrencyTrackerAPI-GET.png)
+- Overview (Swagger + Authorize): [Swagger](https://github.com/lucasaguilera006-ai/currency-tracker-api/blob/main/Screenshot-CurrencyTrackerAPI-Swagger.png)
+- `/latest` endpoint in action: [GET latest](https://github.com/lucasaguilera006-ai/currency-tracker-api/blob/main/Screenshot-CurrencyTrackerAPI-GET.png)
+- Authentication (401 without token): [401 Unauthorized](https://github.com/lucasaguilera006-ai/currency-tracker-api/blob/main/Screenshot-CurrencyTrackerAPI-401.png)
 
-**Autenticación (401 sin token):**
-![401 Unauthorized](Screenshot-CurrencyTrackerAPI-401.png)
+## ▶️ Running Locally
 
-## ▶️ Cómo correrlo localmente
-1. Cloná el repositorio:
-​```bash
+1. Clone the repository:
+
+   ```bash
    git clone https://github.com/lucasaguilera006-ai/currency-tracker-api.git
    cd currency-tracker-api
-​```
-2. Configurá la cadena de conexión a tu base de datos en ​`appsettings.json​`.
-3. Aplicá las migraciones:
-​```bash
-dotnet ef database update
-​```
-4. Corré el proyecto:
-​```bash
-dotnet run
-​```
-5. Abrí Swagger en el navegador (por defecto en ​`http://localhost:5243/swagger​`)​​ para probar los endpoints.
+   ```
 
-## 📄 Licencia
+2. Set your database connection string in `appsettings.json`.
+3. Apply the migrations:
 
-Este proyecto fue desarrollado como muestra de portfolio.
+   ```bash
+   dotnet ef database update
+   ```
+
+4. Run the project:
+
+   ```bash
+   dotnet run
+   ```
+
+5. Open Swagger in your browser (by default at `http://localhost:5243/swagger`) to test the endpoints.
+
+## 📄 License
+
+This project was developed as a portfolio showcase.
